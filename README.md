@@ -17,8 +17,8 @@ So far the dictionary covers one chapter: Scott Cunningham, *Causal Inference: T
 
 - `index.html`: the graph from targets to estimands to estimators. A path through it is a design.
 - `designs/`: one page per design, grouped by family. A page holds the design's DAG, its path, its assumptions
-  with their place in the book, the functions for the estimand and the estimator, the designs that assume
-  more or less on the same path, and what was checked.
+  with their source, the functions for the estimand and the estimator, the designs that assume more or less
+  on the same path, and what was checked.
 - `targets/`: one page per target, with the designs that identify it.
 - `assumptions/`: one page per assumption, with the designs that assume it, the worlds in which it alone is
   violated, and the code of its test.
@@ -37,14 +37,17 @@ library.
 - The functions, the tests and the worlds were written by language models, each from one piece of a design
   only. They are shown in full so that they can be read.
 - Every verdict is relative to the worlds. A design that passes in them may still rest on something nobody
-  stated.
+  stated. An adversary, a model that looks for a mechanism the worlds lack, has found such a mechanism for 11
+  of the 14 designs; the page of a design says which. Whether these designs need a further assumption is not
+  settled yet.
 - Standard errors and intervals are not tested.
 
 ## The book
 
-Every statement carries its place in the chapter. At most fifteen short quotes per chapter are shown; every
-other quote is given as a hash and a number of words, so that a reader with the book can verify it. The code
-printed in the chapter is not reproduced. The book remains with its author and publisher.
+Every statement carries its source: its place in the chapter and a short word-for-word quote of at most 25
+words. An assumption that the chapter does not state for a design, and that the tests in the worlds showed to
+be needed, reads "added based on empirical testing". The code printed in the chapter is not reproduced. The
+book remains with its author and publisher.
 
 ## The paper wiki that was here before
 
