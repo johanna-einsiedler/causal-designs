@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The average treated potential outcome has no jump at c. · Causal Designs</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav><span class="brand"><a href="../index.html">Causal Designs</a></span><span class="links"><a href="../index.html">Home</a><a href="../designs/index.html">Designs</a><a href="../targets/index.html">Targets</a><a href="../assumptions/index.html" class="on">Assumptions</a><a href="../worlds/index.html">Worlds</a><a href="../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>The average treated potential outcome has no jump at c.</h1><p><code>continuous(po(Y, D=1), R, c)</code></p><p class="sub">How to read the record: continuous(V, R, c) the average of V given R has no jump at R = c</p><h2>DAG</h2><svg viewBox="0 0 132 56" width="132" height="56" role="img" aria-label="R D Y"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#416788"/></marker><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aaa69a"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944654"/></marker></defs><path d="M29 36L52 36" fill="none" stroke="#b9b6a8" stroke-width="1" marker-end="url(#arc)"><title>R → D: a link that is there</title></path><path d="M22 25Q66.0 -4 109 24" fill="none" stroke="#b9b6a8" stroke-width="1" marker-end="url(#arc)"><title>R → Y: a link that is there</title></path><path d="M79 36L102 36" fill="none" stroke="#b9b6a8" stroke-width="1" marker-end="url(#arc)"><title>D → Y: a link that is there</title></path><circle cx="16" cy="36" r="12" fill="#fffff8" stroke="#111"/><text x="16" y="40" text-anchor="middle" font-size="11" fill="#111">R</text><circle cx="66" cy="36" r="12" fill="#fffff8" stroke="#111"/><text x="66" y="40" text-anchor="middle" font-size="11" fill="#111">D</text><circle cx="116" cy="36" r="12" fill="#fffff8" stroke="#111"/><text x="116" y="40" text-anchor="middle" font-size="11" fill="#111">Y</text></svg><h2>Designs that assume it</h2><details open><summary>Fuzzy regression discontinuity (3)</summary><ul><li><a href="../designs/d-5fa18c.html">Fuzzy RDD, Wald ratio of jumps</a></li><li><a href="../designs/d-ed6e94.html">Fuzzy RDD, two-stage least squares with polynomial in the running variable</a></li><li><a href="../designs/d-69319f.html">Fuzzy RDD reduced form, polynomial regression</a></li></ul></details><h2>Worlds in which it alone is violated</h2><ul><li><a href="../worlds/D_R_U_Y_Z_c/jump_in_Y_D_1_at_cutoff-1.html">World 148: the outcome with the treatment set to 1 has a small jump at the cutoff</a></li><li><a href="../worlds/D_R_U_Y_Z_c/jump_in_Y_D_1_at_cutoff-2.html">World 149: the outcome with the treatment set to 1 has a large jump at the cutoff</a></li></ul><h2>The test</h2><p class="sub">A function that says whether the assumption holds in a world, written by a model from the assumption alone. The test fits a straight line to the mean of Y(1) against R on each side of c. It uses units within a bandwidth h = 1.5·sd(R)·n^(-1/5) of c, or the 50 nearest units on a side when fewer fall inside h. The jump between the two lines at c is accepted when it is at most 4 times its robust standard error, plus a small allowance of 0.02·sd(Y(1)) for leftover curvature bias. The standard error shrinks about like n^(-2/5), so the test gets stricter as the number of units grows.</p><pre>def holds(w):
+    c = float(w.c)
+    R = np.asarray(w.obs(&quot;R&quot;), dtype=float)
+    Y1 = np.asarray(w.po(&quot;Y&quot;, D=1), dtype=float)
+    ok = np.isfinite(R) &amp; np.isfinite(Y1)
+    R, Y1 = R[ok], Y1[ok]
+    n = len(R)
+    sdR = np.std(R)
+    if n &lt; 20 or sdR == 0:
+        return False
+    h = 1.5 * sdR * n ** (-0.2)
+
+    def side(mask_side):
+        idx = np.where(mask_side)[0]
+        if len(idx) &lt; 10:
+            return None
+        dist = np.abs(R[idx] - c)
+        sel = idx[dist &lt;= h]
+        if len(sel) &lt; 50:
+            k = min(len(idx), 50)
+            sel = idx[np.argsort(dist)[:k]]
+        x = R[sel] - c
+        y = Y1[sel]
+        X = np.column_stack([np.ones_like(x), x])
+        beta, _, _, _ = np.linalg.lstsq(X, y, rcond=None)
+        e = y - X @ beta
+        XtX_inv = np.linalg.pinv(X.T @ X)
+        # heteroskedasticity-robust variance of the intercept (value at c)
+        meat = (X * (e ** 2)[:, None]).T @ X
+        V = XtX_inv @ meat @ XtX_inv
+        return beta[0], np.sqrt(max(V[0, 0], 0.0))
+
+    below = side(R &lt; c)
+    above = side(R &gt;= c)
+    if below is None or above is None:
+        return False
+    jump = above[0] - below[0]
+    se = np.sqrt(below[1] ** 2 + above[1] ** 2)
+    sdY = np.std(Y1)
+    tol = 4.0 * se + 0.02 * sdY
+    return bool(abs(jump) &lt;= tol)
+</pre>
+</main>
+<script src="../site.js"></script>
+</body></html>

@@ -1,39 +1,65 @@
 # Causal Designs
 
-A wiki of causal identification designs, built automatically from the design documents of the
-[Danish Causal Atlas](https://johanna-einsiedler.github.io/danish-causal-atlas/) pipeline:
-family (instrumental variables, difference in differences, …) → sub-design (shift-share instrument, staggered
-adoption, …) → general pattern (stated with X for the treatment and Y for the outcome) → worked examples from
-papers, each linked to the claim it identifies in the atlas. The exogeneity graph connects every source of
-variation to the treatments it has been used to identify.
+A dictionary of research designs, taken from a textbook and checked in simulated worlds.
 
-Live: https://johanna-einsiedler.github.io/causal-designs/  (the atlas links here with `?corpus=danish-register-econ`).
+Live: https://johanna-einsiedler.github.io/causal-designs/
+
+A design is a path of four layers: a target, the assumptions that identify it, an estimand, and an estimator of
+that estimand. Each layer is written as a formal record. Code then runs every design in simulated worlds: one
+where every assumption holds, one where only the design's own assumptions hold, and worlds where one of them is
+violated at a time. A design passes a world if its estimand agrees with its target there and its estimate with
+its estimand, within four standard errors or 2%.
+
+So far the dictionary covers one chapter: Scott Cunningham, *Causal Inference: The Mixtape*, chapter 7
+(Instrumental Variables).
 
 ## Contents
 
-- `index.html`, `app.js`, `app.css`, `vendor/`: the static site (no build step; D3 and MiniSearch vendored).
-- `data/designs.json`: the taxonomy, the examples, the papers and the graph (built by `pipeline/build_designs.py`
-  in the pipeline repository).
-- `data/corpora/<id>/`: one dataset per corpus: `designs/<artid>.json`, one public design document per paper
-  (every pointer into the paper: page, exhibit, cell and figure ids; the extractor's own descriptions of strategy,
-  assumptions and population; the printed estimates), `index.json` listing the papers, and `README.md`, the
-  dataset card with its citation. Verbatim text from the papers is reduced to what quotation allows: one short
-  anchor sentence per record and at most fifteen distinct sentences per paper, each with its page; every other
-  quote is kept only as a hash and a length, so a reader with the paper can verify it.
-- `data/dictionary.json`: the shared vocabulary of sub-designs, patterns and sources of variation, one for all
-  corpora; `data/corpora.json`: the corpus registry (label, description, atlas, citation).
+- `index.html`: the graph from targets to estimands to estimators. A path through it is a design.
+- `designs/`: one page per design, grouped by family. A page holds the design's DAG, its path, its assumptions
+  with their place in the book, the functions for the estimand and the estimator, the designs that assume
+  more or less on the same path, and what was checked.
+- `targets/`: one page per target, with the designs that identify it.
+- `assumptions/`: one page per assumption, with the designs that assume it, the worlds in which it alone is
+  violated, and the code of its test.
+- `worlds/`: one page per world. A page holds the world's DAG, the spread of every variable, the assumptions
+  that hold and that are violated in it, the designs that pass and that do not, and what is needed to build
+  the world again.
+  The data set the chapter uses is listed as one more world.
+- `about.html`: how the site is made, what was checked, and what is not covered.
+- `site.css`, `site.js`: the stylesheet and the script that highlights a path on the front page.
 
-## Adding a corpus
+The pages are static and written by code; none is edited by hand. There is no build step and no outside
+library.
 
-A corpus is a folder `corpora/<id>/` of the pipeline repository. Run the pipeline on its papers, then
-`DRE_CORPUS=<id> python pipeline/design_taxonomy.py --all` (placements into the shared dictionary),
-`python pipeline/export_designs_public.py --corpus <id>` (the public design documents and the dataset card),
-add the corpus to `designs/corpora.json`, and `python pipeline/build_designs.py --check` followed by
-`zsh pipeline/deploy_designs.sh`. Designs written by hand can be added the same way: a placement file per paper
-in the format of `extractions/design_taxonomy/<artid>.json` and a design document per paper.
+## What to keep in mind
+
+- The functions, the tests and the worlds were written by language models, each from one piece of a design
+  only. They are shown in full so that they can be read.
+- Every verdict is relative to the worlds. A design that passes in them may still rest on something nobody
+  stated.
+- Standard errors and intervals are not tested.
+
+## The book
+
+Every statement carries its place in the chapter. At most fifteen short quotes per chapter are shown; every
+other quote is given as a hash and a number of words, so that a reader with the book can verify it. The code
+printed in the chapter is not reproduced. The book remains with its author and publisher.
+
+## The paper wiki that was here before
+
+Until December 2026 this repository served a wiki of identification designs built from the papers of the
+[Danish Causal Atlas](https://johanna-einsiedler.github.io/danish-causal-atlas/). It is no longer served, and
+its files are not on `main`. They are kept in the history:
+
+- tag `paper-wiki-final`: the wiki as last served, with its data set under `data/` (196 papers, 586 design
+  units, 123 sub-designs);
+- tag `v0.1.0`: its first release.
+
+To look at it, check out the tag and serve the folder, for example
+`git checkout paper-wiki-final && python3 -m http.server`. The licences of the wiki and of its data set are
+those stated at each tag.
 
 ## Licence
 
-MIT, for the site (`LICENSE`) and for the design documents (`data/LICENSE`).
-
-The papers remain with their publishers. Nothing here reproduces a paper's abstract, tables or figures.
+MIT, for the site and for the code shown on it (`LICENSE`).

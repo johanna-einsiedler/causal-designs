@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Running variable, instrument, treatment and outcome · Causal Designs</title><link rel="stylesheet" href="../../site.css"></head><body>
+<nav><span class="brand"><a href="../../index.html">Causal Designs</a></span><span class="links"><a href="../../index.html">Home</a><a href="../../designs/index.html">Designs</a><a href="../../targets/index.html">Targets</a><a href="../../assumptions/index.html">Assumptions</a><a href="../../worlds/index.html" class="on">Worlds</a><a href="../../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>Running variable, instrument, treatment and outcome</h1><p class="sub">The worlds of these variables: 37 simulated worlds. A world is a simulated population with every mechanism below set to a level. The generator was written by a model from the variables and the mechanisms alone, with no estimand, estimator or target; it was written 2 times, independently, and a design passes a world only if it passes in every implementation.</p><ul class="vars"><li><b>U</b> everything unobserved that relates the variables to each other (not in the data)</li><li><b>R</b> the running variable, with a cutoff c</li><li><b>Z</b> the instrument</li><li><b>D</b> the treatment</li><li><b>Y</b> the outcome</li><li><b>Z′</b> the instrument of the unit's partner (units come in pairs)</li><li><b>D′</b> the treatment of the unit's partner (units come in pairs)</li></ul><h2>The mechanisms</h2><table><tr><th>mechanism</th><th>levels</th><th>assumptions it bears on</th><th>links it switches</th></tr><tr><td>whether po(Y, D=1) - po(Y, D=0) is the same for every unit</td><td>0: the same for every unit. 1: varies a little between units. 2: varies a lot between units, and differs between the units that respond to their causes in different ways.</td><td><a href="../../assumptions/a-cbee8c.html">The effect of D on Y is the same for every unit.</a><br><a href="../../assumptions/a-c0459a.html">The effect of D on Y is the same for every unit.</a></td><td>none: a property of a link</td></tr><tr><td>a direct effect of Z on Y that does not pass through D</td><td>0: none, for every unit. 1: small. 2: large.</td><td><a href="../../assumptions/a-58265e.html">Z moves Y only through D.</a></td><td>Z → Y appears</td></tr><tr><td>whether Z is related to what is unobserved about a unit (U, and what the unit&#x27;s other variables would be under other values of their causes)</td><td>0: unrelated. 1: weakly related. 2: strongly related.</td><td><a href="../../assumptions/a-b1020a.html">Z is unrelated to the unobserved confounders and the error term.</a><br><a href="../../assumptions/a-c850ed.html">Z is independent of the potential outcomes and potential treatment statuses.</a><br><a href="../../assumptions/a-d8283a.html">Z is independent of the potential outcomes.</a></td><td>U → R appears</td></tr><tr><td>how strongly Z moves D</td><td>0: strongly: with 20,000 units the F statistic of a regression of D on Z is far above 100. 1: weakly, but not zero: that F statistic is below 10. 2: not at all, for every unit.</td><td><a href="../../assumptions/a-44cbfc.html">Z is correlated with D (nonzero first stage).</a><br><a href="../../assumptions/a-cdd19b.html">The first stage is strong enough for the estimate to be close to its limit in a finite sample.</a><br><a href="../../assumptions/a-0ddf29.html">For valid t-ratio inference the first-stage F should be very high (over 100).</a><br><a href="../../assumptions/a-96283d.html">The first stage is strong; with a weak first stage the estimator is biased toward OLS.</a></td><td>Z → D vanishes</td></tr><tr><td>whether D of a unit changes when Z of its partner is changed</td><td>0: never. 1: a little. 2: a lot.</td><td><a href="../../assumptions/a-4f2d09.html">Other units&#x27; instruments do not affect a unit&#x27;s treatment.</a></td><td>Z′ → D appears</td></tr><tr><td>whether Y of a unit changes when D of its partner is changed</td><td>0: never. 1: a little. 2: a lot.</td><td><a href="../../assumptions/a-fdc617.html">Other units&#x27; treatments and instruments do not affect a unit&#x27;s outcome.</a><br><a href="../../assumptions/a-916135.html">Y of a unit does not change when D of another unit is changed.</a></td><td>D′ → Y appears</td></tr><tr><td>whether Y of a unit changes when Z of its partner is changed</td><td>0: never. 1: a little. 2: a lot.</td><td><a href="../../assumptions/a-fdc617.html">Other units&#x27; treatments and instruments do not affect a unit&#x27;s outcome.</a><br><a href="../../assumptions/a-fc1278.html">Other units&#x27; instruments do not affect a unit&#x27;s outcome.</a></td><td>Z → Y appears; Z′ → Y appears</td></tr><tr><td>whether setting Z to 1 instead of 0 moves D in the same direction, or not at all, for every unit</td><td>0: one direction for every unit. 1: about 5% of the units go the other way. 2: about 30% of the units go the other way.</td><td><a href="../../assumptions/a-94c3f8.html">Z moves D in the same direction, or not at all, for every unit (no defiers).</a></td><td>none: a property of a link</td></tr><tr><td>the values D takes</td><td>0: only 0, 1. 2: further values as well.</td><td><a href="../../assumptions/a-c0e15b.html">D is binary.</a></td><td>none: a property of a link</td></tr><tr><td>whether the average of po(Y, D=0) among units with the same R jumps at R = c</td><td>0: no jump. 1: a small jump. 2: a large jump.</td><td><a href="../../assumptions/a-ae454e.html">The average untreated potential outcome has no jump at c.</a></td><td>none: a property of a link</td></tr><tr><td>whether the average of po(Y, D=1) among units with the same R jumps at R = c</td><td>0: no jump. 1: a small jump. 2: a large jump.</td><td><a href="../../assumptions/a-f95c9a.html">The average treated potential outcome has no jump at c.</a></td><td>none: a property of a link</td></tr></table><p class="sub">Definitions, which hold in every world: Z is the indicator that R is at or above c.</p><h2>Every design under one mechanism at a time</h2><p class="sub">Bold: the world violates an assumption of the design.</p><table><tr><th>world</th><th><a href="../../designs/d-5fa18c.html">Fuzzy RDD, Wald ratio of jumps</a></th><th><a href="../../designs/d-ed6e94.html">Fuzzy RDD, two-stage least squares with polynomial in the running variable</a></th><th><a href="../../designs/d-69319f.html">Fuzzy RDD reduced form, polynomial regression</a></th></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/all_hold.html">World 128: every assumption holds</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/same_for_all_D_Y-1.html">World 129: the effect of the treatment on the outcome varies a little between units</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/same_for_all_D_Y-2.html">World 130: the effect of the treatment on the outcome varies a lot between units</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_direct_on_Y-1.html">World 131: the instrument has a small direct effect on the outcome</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_direct_on_Y-2.html">World 132: the instrument has a large direct effect on the outcome</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_related_to_unobserved-1.html">World 133: the instrument is weakly related to what is unobserved</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_related_to_unobserved-2.html">World 134: the instrument is strongly related to what is unobserved</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_moves_D-1.html">World 135: the instrument moves the treatment only weakly</a></td><td><b><span class="tag bad">fails: estimand not pinned down</span></b></td><td><b><span class="tag bad">fails: estimand not pinned down</span></b></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_moves_D-2.html">World 136: the instrument does not move the treatment</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/partner_Z_on_D-1.html">World 137: the instrument of a unit&#x27;s partner changes the treatment a little</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/partner_Z_on_D-2.html">World 138: the instrument of a unit&#x27;s partner changes the treatment a lot</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/partner_D_on_Y-1.html">World 139: the treatment of a unit&#x27;s partner changes the outcome a little</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/partner_D_on_Y-2.html">World 140: the treatment of a unit&#x27;s partner changes the outcome a lot</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/partner_Z_on_Y-1.html">World 141: the instrument of a unit&#x27;s partner changes the outcome a little</a></td><td><b><span class="tag ok">passes</span></b></td><td><b><span class="tag ok">passes</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/partner_Z_on_Y-2.html">World 142: the instrument of a unit&#x27;s partner changes the outcome a lot</a></td><td><b><span class="tag ok">passes</span></b></td><td><b><span class="tag ok">passes</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_moves_D_one_way-1.html">World 143: the instrument moves the treatment in both directions (about 5% of the units go the other way)</a></td><td><b><span class="tag ok">passes</span></b></td><td><b><span class="tag ok">passes</span></b></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/Z_moves_D_one_way-2.html">World 144: the instrument moves the treatment in both directions (about 30% of the units go the other way)</a></td><td><b><span class="tag bad">fails: estimation</span></b></td><td><b><span class="tag ok">passes</span></b></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/D_values-2.html">World 145: the treatment takes more than two values</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/jump_in_Y_D_0_at_cutoff-1.html">World 146: the outcome with the treatment set to 0 has a small jump at the cutoff</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/jump_in_Y_D_0_at_cutoff-2.html">World 147: the outcome with the treatment set to 0 has a large jump at the cutoff</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/jump_in_Y_D_1_at_cutoff-1.html">World 148: the outcome with the treatment set to 1 has a small jump at the cutoff</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/D_R_U_Y_Z_c/jump_in_Y_D_1_at_cutoff-2.html">World 149: the outcome with the treatment set to 1 has a large jump at the cutoff</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr></table><h2>The code</h2><details><summary>the code, implementation 1</summary><pre>import numpy as np
+
+
+import numpy as np
+
+
+def draw(levels, n, rng):
+    return {
+        &quot;U&quot;: rng.standard_normal(n),    # unobserved confounder
+        &quot;eR&quot;: rng.standard_normal(n),   # noise of the running variable
+        &quot;V&quot;: rng.uniform(size=n),       # treatment threshold noise (sets the response type)
+        &quot;Q&quot;: rng.uniform(size=n),       # decides who goes the other way (defiers)
+        &quot;W&quot;: rng.uniform(size=n),       # decides who gets D = 2 (D_values)
+        &quot;eb&quot;: rng.standard_normal(n),   # unit-specific part of the effect of D
+        &quot;eY&quot;: rng.standard_normal(n),   # outcome noise
+    }
+
+
+def run(levels, u, do):
+    L = lambda k: int(levels.get(k, 0))
+    n = len(u[&quot;U&quot;])
+    idx = np.arange(n) ^ 1  # index of each unit&#x27;s partner
+
+    def get(name, f):
+        if name in do:
+            return np.broadcast_to(np.asarray(do[name], dtype=float), (n,)).astype(float)
+        return np.asarray(f(), dtype=float)
+
+    rho = [0.0, 0.1, 0.5][L(&quot;Z_related_to_unobserved&quot;)]
+    pi = [0.4, 0.012, 0.0][L(&quot;Z_moves_D&quot;)]
+    pzd = [0.0, 0.03, 0.3][L(&quot;partner_Z_on_D&quot;)]
+    q = [0.0, 0.05, 0.3][L(&quot;Z_moves_D_one_way&quot;)]
+    w = [0.0, 0.05, 0.4][L(&quot;D_values&quot;)]
+    dz = [0.0, 0.1, 1.0][L(&quot;Z_direct_on_Y&quot;)]
+    pdy = [0.0, 0.1, 1.0][L(&quot;partner_D_on_Y&quot;)]
+    pzy = [0.0, 0.1, 1.0][L(&quot;partner_Z_on_Y&quot;)]
+    j0 = [0.0, 0.15, 1.0][L(&quot;jump_in_Y_D_0_at_cutoff&quot;)]
+    j1 = [0.0, 0.15, 1.0][L(&quot;jump_in_Y_D_1_at_cutoff&quot;)]
+    het = L(&quot;same_for_all_D_Y&quot;)
+
+    # U
+    U = get(&quot;U&quot;, lambda: u[&quot;U&quot;])
+    # R: standard normal; depends on U only through the Z_related_to_unobserved dial
+    R = get(&quot;R&quot;, lambda: rho * U + np.sqrt(1 - rho ** 2) * u[&quot;eR&quot;])
+    # c: cutoff, 0 for every unit
+    c = get(&quot;c&quot;, lambda: np.zeros(n))
+    # Z: definition Z = 1[R &gt;= c]
+    Z = get(&quot;Z&quot;, lambda: (R &gt;= c).astype(float))
+    cut = (R &gt;= c).astype(float)
+
+    # D
+    def make_D():
+        s = np.where(u[&quot;Q&quot;] &lt; q, -1.0, 1.0)            # -1: goes the other way
+        zeff = np.where(s &gt; 0, Z, 1.0 - Z)
+        p = 0.35 + 0.04 * (R - R ** 3 / 2) + 0.02 * R ** 2 + 0.06 * U
+        thr = p + pi * zeff
+        if pzd &gt; 0:
+            thr = thr + pzd * Z[idx]
+        Db = (u[&quot;V&quot;] &lt; thr).astype(float)
+        return Db * (1.0 + (u[&quot;W&quot;] &lt; w))
+    D = get(&quot;D&quot;, make_D)
+
+    # Y
+    def make_Y():
+        s = np.where(u[&quot;Q&quot;] &lt; q, -1.0, 1.0)
+        beta = 1.0
+        if het == 1:
+            beta = 1.0 + 0.1 * u[&quot;eb&quot;]
+        elif het == 2:
+            beta = 1.0 + 0.8 * u[&quot;eb&quot;] + 1.5 * (u[&quot;V&quot;] - 0.5) + 1.0 * (s &lt; 0)
+        y = 0.5 + 0.6 * R + 0.25 * R ** 2 + 0.8 * U + beta * D + u[&quot;eY&quot;]
+        y = y + j0 * cut + (j1 - j0) * cut * D
+        y = y + dz * Z
+        if pdy &gt; 0:
+            y = y + pdy * D[idx]
+        if pzy &gt; 0:
+            y = y + pzy * Z[idx]
+        return y
+    Y = get(&quot;Y&quot;, make_Y)
+
+    return {&quot;D&quot;: D, &quot;R&quot;: R, &quot;U&quot;: U, &quot;Y&quot;: Y, &quot;Z&quot;: Z, &quot;c&quot;: c}</pre></details><details><summary>the code, implementation 2</summary><pre>import numpy as np
+
+
+import numpy as np
+
+
+def _lv(levels, name):
+    return int(levels.get(name, 0))
+
+
+def draw(levels, n, rng):
+    defier_share = [0.0, 0.05, 0.30][_lv(levels, &quot;Z_moves_D_one_way&quot;)]
+    return {
+        &quot;U&quot;: rng.normal(0.0, 1.0, n),           # unobserved confounder
+        &quot;r0&quot;: rng.normal(0.0, 1.0, n),          # own part of the running variable
+        &quot;e_D&quot;: rng.normal(0.0, 1.0, n),         # noise in treatment take-up
+        &quot;e_Y&quot;: rng.normal(0.0, 1.0, n),         # noise in the outcome
+        &quot;e_b&quot;: rng.normal(0.0, 1.0, n),         # unit-specific part of the effect of D
+        &quot;defier&quot;: (rng.uniform(0.0, 1.0, n) &lt; defier_share).astype(float),
+    }
+
+
+def run(levels, u, do):
+    n = len(u[&quot;U&quot;])
+    partner = np.arange(n) ^ 1                  # 0&lt;-&gt;1, 2&lt;-&gt;3, ...
+
+    def get(name, value):
+        if name in do:
+            return np.broadcast_to(np.asarray(do[name], dtype=float), (n,)).astype(float)
+        return np.asarray(value, dtype=float)
+
+    L = lambda name: _lv(levels, name)
+
+    # U
+    U = get(&quot;U&quot;, u[&quot;U&quot;])
+
+    # c (cutoff, the same for every unit)
+    c = get(&quot;c&quot;, np.zeros(n))
+
+    # R: depends on U only when Z_related_to_unobserved &gt; 0
+    a = [0.0, 0.15, 1.0][L(&quot;Z_related_to_unobserved&quot;)]
+    R = get(&quot;R&quot;, u[&quot;r0&quot;] + a * U)
+
+    # Z: definition Z = 1{R &gt;= c}
+    Z = get(&quot;Z&quot;, (R &gt;= c).astype(float))
+
+    # D
+    pi = [1.5, 0.05, 0.0][L(&quot;Z_moves_D&quot;)]
+    sign = 1.0 - 2.0 * u[&quot;defier&quot;]              # -1 for units that go the other way
+    q = [0.0, 0.3, 1.5][L(&quot;partner_Z_on_D&quot;)]
+    idx = -0.3 + 0.5 * R + 0.2 * R ** 2 + 0.6 * U + u[&quot;e_D&quot;] + pi * sign * Z
+    if q &gt; 0:
+        idx = idx + q * Z[partner]
+    D = (idx &gt; 0).astype(float)
+    dl = L(&quot;D_values&quot;)
+    if dl &gt; 0:
+        D = D + (idx &gt; [None, 3.0, 1.5][dl]).astype(float)   # extra value 2
+    D = get(&quot;D&quot;, D)
+
+    # Y
+    s = L(&quot;same_for_all_D_Y&quot;)
+    if s == 0:
+        beta = 2.0 + 0.0 * U
+    elif s == 1:
+        beta = 2.0 + 0.1 * u[&quot;e_b&quot;]
+    else:
+        beta = 2.0 + 1.0 * u[&quot;e_b&quot;] + 1.0 * u[&quot;e_D&quot;] + 1.5 * u[&quot;defier&quot;]
+    zdir = [0.0, 0.2, 1.5][L(&quot;Z_direct_on_Y&quot;)]
+    pd = [0.0, 0.2, 1.5][L(&quot;partner_D_on_Y&quot;)]
+    pz = [0.0, 0.2, 1.5][L(&quot;partner_Z_on_Y&quot;)]
+    j0 = [0.0, 0.2, 1.5][L(&quot;jump_in_Y_D_0_at_cutoff&quot;)]
+    j1 = [0.0, 0.2, 1.5][L(&quot;jump_in_Y_D_1_at_cutoff&quot;)]
+    above = (R &gt;= c).astype(float)
+    Y = 1.0 + 0.8 * R + 0.3 * R ** 2 + U + u[&quot;e_Y&quot;] + beta * D + zdir * Z
+    Y = Y + j0 * above + j1 * above * D
+    if pd &gt; 0:
+        Y = Y + pd * D[partner]
+    if pz &gt; 0:
+        Y = Y + pz * Z[partner]
+    Y = get(&quot;Y&quot;, Y)
+
+    return {&quot;D&quot;: D, &quot;R&quot;: R, &quot;U&quot;: U, &quot;Y&quot;: Y, &quot;Z&quot;: Z, &quot;c&quot;: c}</pre></details>
+</main>
+<script src="../../site.js"></script>
+</body></html>

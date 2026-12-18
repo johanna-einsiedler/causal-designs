@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instrument and outcome · Causal Designs</title><link rel="stylesheet" href="../../site.css"></head><body>
+<nav><span class="brand"><a href="../../index.html">Causal Designs</a></span><span class="links"><a href="../../index.html">Home</a><a href="../../designs/index.html">Designs</a><a href="../../targets/index.html">Targets</a><a href="../../assumptions/index.html">Assumptions</a><a href="../../worlds/index.html" class="on">Worlds</a><a href="../../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>Instrument and outcome</h1><p class="sub">The worlds of these variables: 8 simulated worlds. A world is a simulated population with every mechanism below set to a level. The generator was written by a model from the variables and the mechanisms alone, with no estimand, estimator or target; it was written 2 times, independently, and a design passes a world only if it passes in every implementation.</p><ul class="vars"><li><b>U</b> everything unobserved that relates the variables to each other (not in the data)</li><li><b>Z</b> the instrument</li><li><b>D</b> the treatment</li><li><b>Y</b> the outcome</li><li><b>Z′</b> the instrument of the unit's partner (units come in pairs)</li></ul><h2>The mechanisms</h2><table><tr><th>mechanism</th><th>levels</th><th>assumptions it bears on</th><th>links it switches</th></tr><tr><td>whether Z is related to what is unobserved about a unit (U, and what the unit&#x27;s other variables would be under other values of their causes)</td><td>0: unrelated. 1: weakly related. 2: strongly related.</td><td><a href="../../assumptions/a-b1020a.html">Z is unrelated to the unobserved confounders and the error term.</a><br><a href="../../assumptions/a-d8283a.html">Z is independent of the potential outcomes.</a></td><td>U → Z appears</td></tr><tr><td>whether Y of a unit changes when Z of its partner is changed</td><td>0: never. 1: a little. 2: a lot.</td><td><a href="../../assumptions/a-fdc617.html">Other units&#x27; treatments and instruments do not affect a unit&#x27;s outcome.</a><br><a href="../../assumptions/a-fc1278.html">Other units&#x27; instruments do not affect a unit&#x27;s outcome.</a></td><td>Z′ → Y appears</td></tr><tr><td>the values Z takes</td><td>0: only 0, 1. 2: further values as well.</td><td><a href="../../assumptions/a-5eac43.html">Z is binary.</a></td><td>none: a property of a link</td></tr></table><h2>Every design under one mechanism at a time</h2><p class="sub">Bold: the world violates an assumption of the design.</p><table><tr><th>world</th><th><a href="../../designs/d-3f409d.html">Reduced form / intent to treat, difference in means by instrument</a></th><th><a href="../../designs/d-dc118b.html">Reduced form (intent to treat), difference in means by instrument</a></th></tr><tr><td><a href="../../worlds/U_Y_Z/all_hold.html">World 1: every assumption holds</a></td><td><span class="tag ok">passes</span></td><td><span class="tag ok">passes</span></td></tr><tr><td><a href="../../worlds/U_Y_Z/Z_related_to_unobserved-1.html">World 2: the instrument is weakly related to what is unobserved</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/U_Y_Z/Z_related_to_unobserved-2.html">World 3: the instrument is strongly related to what is unobserved</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/U_Y_Z/partner_Z_on_Y-1.html">World 4: the instrument of a unit&#x27;s partner changes the outcome a little</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/U_Y_Z/partner_Z_on_Y-2.html">World 5: the instrument of a unit&#x27;s partner changes the outcome a lot</a></td><td><b><span class="tag bad">fails: identification</span></b></td><td><b><span class="tag bad">fails: identification</span></b></td></tr><tr><td><a href="../../worlds/U_Y_Z/Z_values-2.html">World 6: the instrument takes more than two values</a></td><td><b><span class="tag ok">passes</span></b></td><td><span class="tag ok">passes</span></td></tr></table><h2>The code</h2><details><summary>the code, implementation 1</summary><pre>import numpy as np
+
+
+def draw(levels, n, rng):
+    return {
+        &quot;U&quot;: rng.normal(0.0, 1.0, n),
+        &quot;eZ&quot;: rng.normal(0.0, 1.0, n),
+        &quot;eZv&quot;: rng.uniform(0.0, 1.0, n),
+        &quot;eD&quot;: rng.normal(0.0, 1.0, n),
+        &quot;eY&quot;: rng.normal(0.0, 1.0, n),
+    }
+
+
+def run(levels, u, do):
+    n = len(u[&quot;U&quot;])
+    a = [0.0, 0.3, 1.5][levels.get(&quot;Z_related_to_unobserved&quot;, 0)]
+    b = [0.0, 0.3, 2.0][levels.get(&quot;partner_Z_on_Y&quot;, 0)]
+    p2 = [0.0, 0.05, 0.5][levels.get(&quot;Z_values&quot;, 0)]
+
+    def get(name, compute):
+        if name in do:
+            return np.broadcast_to(np.asarray(do[name], dtype=float), (n,)).copy()
+        return np.asarray(compute(), dtype=float)
+
+    partner = np.arange(n) ^ 1
+
+    # U: unobserved, one number per unit
+    U = get(&quot;U&quot;, lambda: u[&quot;U&quot;])
+
+    # Z: binary, about half 1; tied to U by dial; may take value 2 by dial
+    def z():
+        z1 = (a * U + u[&quot;eZ&quot;] &gt; 0).astype(float)
+        return np.where((z1 == 1) &amp; (u[&quot;eZv&quot;] &lt; p2), 2.0, z1)
+    Z = get(&quot;Z&quot;, z)
+
+    # D: binary, caused by U and Z
+    D = get(&quot;D&quot;, lambda: (0.8 * U + 1.0 * Z + u[&quot;eD&quot;] &gt; 0.5).astype(float))
+
+    # Y: caused by U, Z, D; partner&#x27;s Z only when the dial is above 0
+    def y():
+        out = 2.0 * D + 0.5 * Z + 1.0 * U + u[&quot;eY&quot;]
+        if b &gt; 0:
+            out = out + b * Z[partner]
+        return out
+    Y = get(&quot;Y&quot;, y)
+
+    return {&quot;U&quot;: U, &quot;Z&quot;: Z, &quot;D&quot;: D, &quot;Y&quot;: Y}</pre></details><details><summary>the code, implementation 2</summary><pre>import numpy as np
+
+
+def draw(levels, n, rng):
+    return {
+        &quot;U&quot;: rng.normal(0.0, 1.0, n),       # unobserved confounder
+        &quot;e_Z&quot;: rng.uniform(0.0, 1.0, n),    # noise for Z
+        &quot;e_V&quot;: rng.uniform(0.0, 1.0, n),    # noise for extra values of Z
+        &quot;e_D&quot;: rng.normal(0.0, 1.0, n),     # noise for D
+        &quot;e_Y&quot;: rng.normal(0.0, 1.0, n),     # noise for Y
+    }
+
+
+def run(levels, u, do):
+    n = len(u[&quot;U&quot;])
+    partner = np.arange(n) ^ 1  # 0&lt;-&gt;1, 2&lt;-&gt;3, ...
+
+    def get(name, value):
+        if name in do:
+            return np.broadcast_to(np.asarray(do[name], dtype=float), (n,)).copy()
+        return np.asarray(value, dtype=float)
+
+    # U
+    U = get(&quot;U&quot;, u[&quot;U&quot;])
+
+    # Z: binary, about half 1; related to U only via the dial
+    a = [0.0, 0.3, 2.0][levels.get(&quot;Z_related_to_unobserved&quot;, 0)]
+    Z = (u[&quot;e_Z&quot;] &lt; 1.0 / (1.0 + np.exp(-a * U))).astype(float)
+    p = [0.0, 0.02, 0.3][levels.get(&quot;Z_values&quot;, 0)]
+    Z = np.where(u[&quot;e_V&quot;] &lt; p, 2.0, Z)
+    Z = get(&quot;Z&quot;, Z)
+
+    # D: 0 or 1, caused by Z and U
+    D = get(&quot;D&quot;, (1.5 * Z - 0.75 + 0.5 * U + u[&quot;e_D&quot;] &gt; 0).astype(float))
+
+    # Y: effect of D, confounded by U; partner&#x27;s Z only via the dial
+    b = [0.0, 0.2, 1.0][levels.get(&quot;partner_Z_on_Y&quot;, 0)]
+    Y = 1.0 * D + U + u[&quot;e_Y&quot;]
+    if b &gt; 0:
+        Y = Y + b * Z[partner]
+    Y = get(&quot;Y&quot;, Y)
+
+    return {&quot;U&quot;: U, &quot;Z&quot;: Z, &quot;D&quot;: D, &quot;Y&quot;: Y}</pre></details>
+</main>
+<script src="../../site.js"></script>
+</body></html>
