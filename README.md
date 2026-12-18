@@ -20,12 +20,13 @@ So far the dictionary covers one chapter: Scott Cunningham, *Causal Inference: T
   with their source, the functions for the estimand and the estimator, the designs that assume more or less
   on the same path, and what was checked.
 - `targets/`: one page per target, with the designs that identify it.
-- `assumptions/`: one page per assumption, with the designs that assume it, the worlds in which it alone is
-  violated, and the code of its test.
+- `assumptions/`: one page per assumption, with its small graph or, where it is not about a link, its
+  formula, the designs that assume it, the worlds in which it alone is violated, and the code of its test.
 - `worlds/`: one page per world. A page holds the world's DAG, the spread of every variable, the assumptions
   that hold and that are violated in it, the designs that pass and that do not, and what is needed to build
   the world again.
-  The data set the chapter uses is listed as one more world.
+  The data set the chapter uses is listed as one more world; there a design's estimate is set beside the
+  number the chapter's own code prints.
 - `about.html`: how the site is made, what was checked, and what is not covered.
 - `site.css`, `site.js`: the stylesheet and the script that highlights a path on the front page.
 
@@ -37,9 +38,10 @@ library.
 - The functions, the tests and the worlds were written by language models, each from one piece of a design
   only. They are shown in full so that they can be read.
 - Every verdict is relative to the worlds. A design that passes in them may still rest on something nobody
-  stated. An adversary, a model that looks for a mechanism the worlds lack, has found such a mechanism for 11
-  of the 14 designs; the page of a design says which. Whether these designs need a further assumption is not
-  settled yet.
+  stated. An adversary, a model that looks for a mechanism the worlds lack, ran twice. What it found in the
+  first round was ruled on and carried into the designs: an assumption was added or the estimator revised. In
+  the second round it found a further mechanism for 8 of the 13 designs; the page of a design says which.
+  Whether these designs need a further assumption is not settled yet.
 - Standard errors and intervals are not tested.
 
 ## The book

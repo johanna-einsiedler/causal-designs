@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The average of the untreated outcome given the covariates X is a straight line in X, as the covariates enter the regression. · Causal Designs</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav><span class="brand"><a href="../index.html">Causal Designs</a></span><span class="links"><a href="../index.html">Home</a><a href="../designs/index.html">Designs</a><a href="../targets/index.html">Targets</a><a href="../assumptions/index.html" class="on">Assumptions</a><a href="../worlds/index.html">Worlds</a><a href="../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>The average of the untreated outcome given the covariates X is a straight line in X, as the covariates enter the regression.</h1><p><code>linear(po(Y, D=0), X)</code></p><p class="sub">How to read the record: linear(V, R) the average of V given R is a straight line</p><h2>Formula</h2><p><span class="fm">E[Y(D=0) | X = x] = a + b·x</span></p><h2>Designs that assume it</h2><details open><summary>Instrumental variables (IV/2SLS) (3)</summary><ul><li><a href="../designs/d-43f839.html">Two stage least squares with covariates, local average treatment effect · The effect of D on Y is the same for every unit</a></li><li><a href="../designs/d-1b91c7.html">Two stage least squares with covariates, local average treatment effect · Z is binary</a></li><li><a href="../designs/d-9d9469.html">Two stage least squares with covariates, constant effect</a></li></ul></details><h2>Worlds in which it alone is violated</h2><p class="sub">None: no world has a mechanism that violates it alone.</p><h2>The test</h2><p class="sub">A function that says whether the assumption holds in a world, written by a model from the assumption alone. I fit an ordinary least squares regression of the untreated outcome on a constant and X. Then I average the residuals within groups of X: 20 quantile bins for each covariate, or each distinct value if a covariate has 20 or fewer values. With several covariates I also bin on the fitted value. The assumption holds if no group&#x27;s mean residual is more than c standard errors from zero, where the standard error is sd/√(group size). The cutoff is c = sqrt(2·ln(2K/0.001)), with K the number of groups. That is a Bonferroni-style bound with an overall false-rejection rate of about 0.1%, about 4.7 when K = 40. Because the standard errors shrink as 1/√n, the test detects smaller departures in larger worlds.</p><pre>def holds(w):
+    y0 = np.asarray(w.po(&quot;Y&quot;, D=0), dtype=float)
+    X = np.asarray(w.obs(&quot;X&quot;), dtype=float)
+    n = y0.shape[0]
+    if X.ndim == 1:
+        X = X.reshape(-1, 1)
+    elif X.shape[0] != n:
+        X = X.T
+    A = np.column_stack([np.ones(n), X])
+    beta, *_ = np.linalg.lstsq(A, y0, rcond=None)
+    fit = A @ beta
+    e = y0 - fit
+    sd = e.std()
+    if sd &lt; 1e-12:
+        return True  # exactly linear
+
+    groupings = []
+    cols = [X[:, j] for j in range(X.shape[1])]
+    if X.shape[1] &gt; 1:
+        cols.append(fit)
+    nbins = 20
+    for x in cols:
+        vals = np.unique(x)
+        if vals.size &lt;= 2:
+            continue  # a binary covariate: a line always fits two points
+        if vals.size &lt;= nbins:
+            labels = np.searchsorted(vals, x)
+        else:
+            edges = np.quantile(x, np.linspace(0, 1, nbins + 1)[1:-1])
+            labels = np.searchsorted(edges, x, side=&quot;right&quot;)
+        groupings.append(labels)
+
+    if not groupings:
+        return True
+
+    zs = []
+    for labels in groupings:
+        for g in np.unique(labels):
+            m = labels == g
+            k = int(m.sum())
+            if k &lt; 30:
+                continue
+            eg = e[m]
+            s = eg.std(ddof=1)
+            se = max(s, 1e-12) / np.sqrt(k)
+            zs.append(abs(eg.mean()) / se)
+    if not zs:
+        return True
+    K = len(zs)
+    crit = np.sqrt(2 * np.log(2 * K / 0.001))
+    return bool(max(zs) &lt;= crit)
+</pre>
+</main>
+<script src="../site.js"></script>
+</body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuzzy RDD, Wald ratio of jumps · Causal Designs</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav><span class="brand"><a href="../index.html">Causal Designs</a></span><span class="links"><a href="../index.html">Home</a><a href="../designs/index.html" class="on">Designs</a><a href="../targets/index.html">Targets</a><a href="../assumptions/index.html">Assumptions</a><a href="../worlds/index.html">Worlds</a><a href="../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>Fuzzy RDD, Wald ratio of jumps</h1><p class="sub">Fuzzy regression discontinuity. Source: Scott Cunningham, <i>Causal Inference: The Mixtape</i>, chapter 7 Instrumental Variables.</p><h2>DAG</h2><ul class="vars"><li><b>U</b> everything unobserved that relates the variables to each other (not in the data)</li><li><b>R</b> the running variable, with a cutoff c</li><li><b>Z</b> the instrument</li><li><b>D</b> the treatment</li><li><b>Y</b> the outcome</li><li><b>Z′</b> the instrument of other units</li><li><b>D′</b> the treatment of other units</li></ul><svg viewBox="0 0 610 340" width="610" role="img" aria-label="graph of the links between the variables">
+<defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#416788"/></marker><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aaa69a"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944654"/></marker></defs>
+<path d="M204 208Q365.0 289.9 526 208" fill="none" stroke="#944654" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ard)"><title>Z → Y: ruled out: Z moves Y only through D</title></path>
+<text x="365" y="282" text-anchor="middle" font-size="15" fill="#944654">×</text>
+<path d="M311 45L77 178" fill="none" stroke="#8f8c80" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arc)"><title>U → R: left free: no assumption of the design is about it</title></path>
+<path d="M212 190L326 190" fill="none" stroke="#416788" stroke-width="2.4" marker-end="url(#arb)"><title>Z → D: needed: Z is correlated with D (nonzero first stage), The first stage is strong enough for the estimate to be close to its limit in a finite sample</title></path>
+<path d="M208 291L330 204" fill="none" stroke="#944654" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ard)"><title>Z′ → D: ruled out: it would break another assumption of the design</title></path>
+<text x="270" y="252" text-anchor="middle" font-size="15" fill="#944654">×</text>
+<path d="M369 293L519 202" fill="none" stroke="#944654" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ard)"><title>D′ → Y: ruled out: Other units&#x27; treatments and instruments do not affect a unit&#x27;s outcome</title></path>
+<text x="445" y="252" text-anchor="middle" font-size="15" fill="#944654">×</text>
+<path d="M204 208Q365.0 289.9 526 208" fill="none" stroke="#944654" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ard)"><title>Z → Y: ruled out: Other units&#x27; treatments and instruments do not affect a unit&#x27;s outcome</title></path>
+<text x="365" y="282" text-anchor="middle" font-size="15" fill="#944654">×</text>
+<path d="M211 297L517 197" fill="none" stroke="#944654" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ard)"><title>Z′ → Y: ruled out: Other units&#x27; treatments and instruments do not affect a unit&#x27;s outcome</title></path>
+<text x="365" y="252" text-anchor="middle" font-size="15" fill="#944654">×</text>
+<path d="M78 190L166 190" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"><title>R → Z: there in every world</title></path>
+<path d="M333 56L347 166" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"><title>U → D: there in every world</title></path>
+<path d="M70 172Q203.0 73.9 336 172" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"><title>R → D: there in every world</title></path>
+<path d="M348 47L521 176" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"><title>U → Y: there in every world</title></path>
+<path d="M70 172Q298.0 17.200000000000003 526 172" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"><title>R → Y: there in every world</title></path>
+<path d="M372 190L516 190" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"><title>D → Y: there in every world</title></path>
+<circle cx="330" cy="34" r="20" fill="#fffff8" stroke="#8f8c80" stroke-width="1.2" stroke-dasharray="4 3"/><text x="330" y="39" text-anchor="middle" font-size="14" fill="#111">U</text>
+<circle cx="56" cy="190" r="20" fill="#fffff8" stroke="#111" stroke-width="1.2"/><text x="56" y="195" text-anchor="middle" font-size="14" fill="#111">R</text>
+<circle cx="190" cy="190" r="20" fill="#fffff8" stroke="#111" stroke-width="1.2"/><text x="190" y="195" text-anchor="middle" font-size="14" fill="#111">Z</text>
+<circle cx="350" cy="190" r="20" fill="#fffff8" stroke="#111" stroke-width="1.2"/><text x="350" y="195" text-anchor="middle" font-size="14" fill="#111">D</text>
+<circle cx="540" cy="190" r="20" fill="#fffff8" stroke="#111" stroke-width="1.2"/><text x="540" y="195" text-anchor="middle" font-size="14" fill="#111">Y</text>
+<circle cx="190" cy="304" r="20" fill="#fffff8" stroke="#111" stroke-width="1.2" stroke-dasharray="4 3"/><text x="190" y="309" text-anchor="middle" font-size="14" fill="#111">Z′</text>
+<circle cx="350" cy="304" r="20" fill="#fffff8" stroke="#111" stroke-width="1.2" stroke-dasharray="4 3"/><text x="350" y="309" text-anchor="middle" font-size="14" fill="#111">D′</text>
+</svg><ul class="key"><li><svg width="46" height="12" viewBox="0 0 46 12"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#416788"/></marker><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aaa69a"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944654"/></marker></defs><path d="M2 6L40 6" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#ara)"/></svg> a link that is there</li><li><svg width="46" height="12" viewBox="0 0 46 12"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#416788"/></marker><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aaa69a"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944654"/></marker></defs><path d="M2 6L40 6" fill="none" stroke="#416788" stroke-width="2.4" marker-end="url(#arb)"/></svg> a link the design needs</li><li><svg width="46" height="12" viewBox="0 0 46 12"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#416788"/></marker><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aaa69a"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944654"/></marker></defs><path d="M2 6L40 6" fill="none" stroke="#8f8c80" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arc)"/></svg> a link that is left free: the design assumes nothing about it</li><li><svg width="46" height="12" viewBox="0 0 46 12"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#416788"/></marker><marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aaa69a"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944654"/></marker></defs><path d="M2 6L40 6" fill="none" stroke="#944654" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ard)"/><text x="20" y="10" text-anchor="middle" font-size="11" fill="#944654">×</text></svg> a link an assumption rules out</li></ul><h3>What the DAG cannot show</h3><ul><li>The effect of the treatment on the outcome is the same for every unit: not assumed</li><li>The instrument moves the treatment in one direction only, or not at all, for every unit: <b>assumed</b></li><li>The treatment takes only the values 0, 1: <b>assumed</b></li><li>The outcome with the treatment set to 0 has no jump at the cutoff: <b>assumed</b></li><li>The outcome with the treatment set to 1 has no jump at the cutoff: <b>assumed</b></li></ul><h2>The path</h2><table><tr><th>layer</th><th></th><th>as the chapter puts it</th><th>source</th></tr><tr><td>target</td><td><a href="../targets/t-5f14e1.html">Average effect of the treatment on the outcome, among the units whose treatment the instrument raises, at the cutoff</a></td><td>The average effect of D on Y for compliers at the cutoff: units whose D changes as R moves from just below to just above c.</td><td><span class="src">7 Instrumental Variables, Fuzzy RDD: <span class="q">“the fuzzy RDD is estimating the local average treatment effect (LATE) ( Imbens and Angrist 1994 ) , which is the average treatment effect for …”</span></span></td></tr><tr><td>estimand</td><td>The jump in the outcome at the cutoff, divided by the jump in the treatment at the cutoff</td><td>The jump in the average of Y at c divided by the jump in the average of D at c.</td><td><span class="src">7 Instrumental Variables, (7.38): <span class="q">“the ratio of a reduced form difference in mean outcomes around the cutoff and a reduced form difference in mean treatment assignment”</span></span></td></tr><tr><td>estimator</td><td>Wald estimator (fuzzy RDD)</td><td>Take the difference in mean Y between units just above and just below c, and divide it by the difference in mean D between units just above and just below c.</td><td><span class="src">7 Instrumental Variables, (7.38): <span class="q">“One simple way is a type of Wald estimator”</span></span></td></tr></table><details><summary>the formal records and the functions</summary><p>Target: <code>mean_at(po(Y, D=1) - po(Y, D=0), R, c, where=po(D, Z=1) &gt; po(D, Z=0))</code></p><p>Estimand: <code>ratio(diff(limit(Y, R, c, &quot;right&quot;), limit(Y, R, c, &quot;left&quot;)), diff(limit(D, R, c, &quot;right&quot;), limit(D, R, c, &quot;left&quot;)))</code></p><pre>def estimand(data):
+    Y = np.asarray(data[&quot;Y&quot;], dtype=float)
+    D = np.asarray(data[&quot;D&quot;], dtype=float)
+    R = np.asarray(data[&quot;R&quot;], dtype=float)
+    c = float(data[&quot;c&quot;])
+
+    x = R - c
+    n = x.size
+    s = np.std(x)  # divisor n
+    h = 1.4 * n ** (-0.2) * s
+
+    def limit(V, side):
+        if side == &quot;right&quot;:
+            m = (x &gt;= 0) &amp; (x &lt; h)
+        else:
+            m = (x &gt; -h) &amp; (x &lt; 0)
+        xs = x[m]
+        vs = V[m]
+        w = 1.0 - np.abs(xs) / h
+        X = np.column_stack([np.ones_like(xs), xs])
+        XtW = X.T * w
+        beta = np.linalg.solve(XtW @ X, XtW @ vs)
+        return float(beta[0])  # value of the fitted line at R = c
+
+    num = limit(Y, &quot;right&quot;) - limit(Y, &quot;left&quot;)
+    den = limit(D, &quot;right&quot;) - limit(D, &quot;left&quot;)
+    return float(num / den)</pre><p class="src">Where the words leave something open, the code chose:</p><ul><li>What &#x27;weighted least squares with weights w&#x27; means → Minimises the sum of w_i * residual_i^2, so the weights are applied directly and not as square roots</li></ul><p>Estimator:</p><pre>def estimate(data):
+    Y = np.asarray(data[&quot;Y&quot;], dtype=float)
+    D = np.asarray(data[&quot;D&quot;], dtype=float)
+    R = np.asarray(data[&quot;R&quot;], dtype=float)
+    c = float(data[&quot;c&quot;])
+
+    ok = np.isfinite(Y) &amp; np.isfinite(D) &amp; np.isfinite(R)
+    Y, D, R = Y[ok], D[ok], R[ok]
+    n = R.size
+    if n == 0:
+        return float(&quot;nan&quot;)
+
+    x = R - c
+    sd = np.std(R)
+    iqr = np.subtract(*np.percentile(R, [75, 25])) / 1.349
+    s = min(sd, iqr) if iqr &gt; 0 else sd
+    h = 1.84 * s * n ** (-1.0 / 5.0)
+
+    def side_limits(mask, h):
+        xs = x[mask]
+        u = np.abs(xs) / h
+        w = np.where(u &lt;= 1.0, 1.0 - u, 0.0)
+        keep = w &gt; 0
+        if keep.sum() &lt; 3:
+            return None
+        xs, w = xs[keep], w[keep]
+        X = np.column_stack([np.ones_like(xs), xs])
+        sw = np.sqrt(w)
+        Xw = X * sw[:, None]
+        out = []
+        for v in (Y[mask][keep], D[mask][keep]):
+            beta, *_ = np.linalg.lstsq(Xw, v * sw, rcond=None)
+            out.append(beta[0])
+        return out
+
+    above = x &gt;= 0
+    below = x &lt; 0
+    if not above.any() or not below.any():
+        return float(&quot;nan&quot;)
+
+    for _ in range(20):
+        a = side_limits(above, h)
+        b = side_limits(below, h)
+        if a is not None and b is not None:
+            break
+        h *= 1.5
+    else:
+        return float(&quot;nan&quot;)
+
+    num = a[0] - b[0]
+    den = a[1] - b[1]
+    if den == 0:
+        return float(&quot;nan&quot;)
+    return float(num / den)</pre><p class="src">Where the words leave something open, the code chose:</p><ul><li>How the mean of Y and of D &#x27;just above&#x27; and &#x27;just below&#x27; c is formed → On each side separately, a weighted straight-line fit of Y on (R - c), and separately of D on (R - c). Its value at R = c is taken as that side&#x27;s mean right at the cutoff. Weights are triangular, falling from 1 at c to 0 at the window edge (local-linear regression).</li><li>Which units count as &#x27;just above&#x27; and &#x27;just below&#x27; c (the window width) → Half-width h = 1.84 * min(sd(R), IQR(R)/1.349) * n^(-1/5). The window narrows as the number of units grows. If either side has fewer than 3 units with positive weight, h is widened by a factor of 1.5, up to 20 times.</li><li>Which side a unit with R exactly equal to c falls on → Above the cutoff (R &gt;= c)</li><li>Which variable is divided by which → The jump in Y at c divided by the jump in D at c, both measured as above minus below</li></ul></details><h2>Assumptions</h2><table><tr><th>assumption</th><th>source</th></tr><tr><td><a href="../assumptions/a-8a476c.html">Z is the indicator that R is at or above c.</a></td><td><span class="src">7 Instrumental Variables, Fuzzy RDD: <span class="q">“Let Z_i be an indicator for when X exceeds c_0 .”</span></span></td></tr><tr><td><a href="../assumptions/a-ae454e.html">The average untreated potential outcome has no jump at c.</a></td><td><span class="src">7 Instrumental Variables, Fuzzy RDD: <span class="q">“we must assume that the conditional expectation of the potential outcomes”</span></span></td></tr><tr><td><a href="../assumptions/a-f95c9a.html">The average treated potential outcome has no jump at c.</a></td><td><span class="src">7 Instrumental Variables, Fuzzy RDD: <span class="q">“we must assume that the conditional expectation of the potential outcomes”</span></span></td></tr><tr><td><a href="../assumptions/a-44cbfc.html">The probability of treatment jumps at c.</a></td><td><span class="src">7 Instrumental Variables, (7.37): <span class="q">“the conditional probability is discontinuous as X approaches c_0 in the limit”</span></span></td></tr><tr><td><a href="../assumptions/a-58265e.html">Crossing the cutoff affects Y only through D.</a></td><td><span class="src">7 Instrumental Variables, (7.38): <span class="q">“all the caveats about exclusion restrictions, monotonicity, SUTVA, and the strength of the first stage”</span></span></td></tr><tr><td><a href="../assumptions/a-94c3f8.html">No defiers at the cutoff.</a></td><td><span class="src">7 Instrumental Variables, (7.38): <span class="q">“all the caveats about exclusion restrictions, monotonicity, SUTVA, and the strength of the first stage”</span></span></td></tr><tr><td><a href="../assumptions/a-fdc617.html">No spillovers across units.</a></td><td><span class="src">7 Instrumental Variables, (7.38): <span class="q">“all the caveats about exclusion restrictions, monotonicity, SUTVA, and the strength of the first stage”</span></span></td></tr><tr><td><a href="../assumptions/a-cdd19b.html">The first stage jump is strong.</a></td><td><span class="src">7 Instrumental Variables, (7.38): <span class="q">“all the caveats about exclusion restrictions, monotonicity, SUTVA, and the strength of the first stage”</span></span></td></tr><tr><td><a href="../assumptions/a-c0e15b.html">The treatment is binary, taking only the values 0 and 1.</a></td><td><span class="src">added based on empirical testing; the chapter has it at 7 Instrumental Variables, Section 7.5 (footnote 13); Eq. 7.37: <span class="q">“using a very simple dummy endogenous variable, dummy IV, and no additional controls example”</span></span></td></tr></table><h2>What was checked</h2><p class="sub">In these worlds only the assumptions of the design hold; every other mechanism is switched on.</p><table><tr><th>world</th><th>target</th><th>estimand</th><th>estimate</th><th></th></tr><tr><td><a href="../worlds/D_R_U_Y_Z_c/s-62e17f.html">World 143: only the assumptions of “Fuzzy RDD, Wald ratio of jumps” hold</a></td><td>1.074</td><td>1.066</td><td>1.089</td><td><span class="tag ok">passes</span></td></tr></table><ul><li>In an earlier round the adversary found a mechanism under which the design failed with the assumptions it then had: The effect of the treatment on the outcome is not linear in the dose: going from D=1 to D=2 adds more to Y than going from D=0 to D=1. Because D takes the value 2 for some units, some compliers move from 0 to 2 at the cutoff. Their jump in Y includes this extra effect, which is not part of the target&#x27;s D=1 vs D=0 contrast. A second model read the chapter again and named the assumption that rules it out: “The treatment is binary, taking only the values 0 and 1.” It is part of the design now, and code confirmed that it closes the challenge.</li><li>The adversary, a model that looks for a mechanism the worlds lack, found one under which this design fails although every assumption listed here passes its test: Above the cutoff, the average outcome bends sharply upward a short distance away from c. It is flat (zero) until R = 0.12 and quadratic after that. The bend depends on R only, so it is the same for both potential outcomes, continuous at c, and leaves every unit&#x27;s treatment effect unchanged. Whether the design needs a further assumption is not settled yet.</li></ul>
+</main>
+<script src="../site.js"></script>
+</body></html>

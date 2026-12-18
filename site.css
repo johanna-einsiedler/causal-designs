@@ -15,7 +15,7 @@ th,td{padding:.4rem .7rem .4rem 0;border-bottom:1px solid var(--rule);vertical-a
 .kpi{font-family:var(--sans)}.kpi b{display:block;font-size:1.5rem;font-weight:500;line-height:1.1}.kpi span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tag{font:.72rem var(--sans);padding:.1rem .45rem;border:1px solid var(--rule);border-radius:2px;white-space:nowrap;color:var(--muted)}
 .tag.ok{border-color:var(--ok);color:#2f5d46}.tag.bad{border-color:var(--bad);color:var(--bad)}.tag.add{border-color:#c79a2b;color:#7a5a08}
-.src{font:.78rem var(--sans);color:var(--muted)}.q{font-style:italic;color:var(--ink)}
+.src{font:.78rem var(--sans);color:var(--muted)}.q{font-style:italic;color:var(--ink)}.fm{font:1rem/1.5 var(--serif);color:var(--ink)}.fm sub{font-size:.72em}
 .figs{display:flex;flex-wrap:wrap;gap:1.4rem 2rem}.figs figure{margin:0}figcaption{font:.78rem var(--sans);color:var(--muted);max-width:22rem;margin-bottom:.2rem}
 details{font:.8rem var(--sans);color:var(--muted)}details table{width:auto}svg text{font-family:var(--sans)}
 .g .lk{stroke:#c9c6b8;stroke-width:1.5;fill:none}.g .nd rect{fill:var(--paper);stroke:#b9b6a8}.g .on.lk{stroke:var(--accent);stroke-width:3}.g .on.nd rect{stroke:var(--accent);stroke-width:2}
