@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Within the window near c, the average of Y given R is close to a straight line on each side of the cutoff. · Causal Designs</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav><span class="brand"><a href="../index.html">Causal Designs</a></span><span class="links"><a href="../index.html">Home</a><a href="../designs/index.html">Designs</a><a href="../targets/index.html">Targets</a><a href="../assumptions/index.html" class="on">Assumptions</a><a href="../worlds/index.html">Worlds</a><a href="../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>Within the window near c, the average of Y given R is close to a straight line on each side of the cutoff.</h1><p><code>smooth(Y, R, c)</code></p><p class="sub">How to read the record: smooth(V, R, c) near c the average of V given R is close to a straight line on each side</p><h2>Formula</h2><p><span class="fm">E[Y | R = r] ≈ a + b·(r − c) for r near c, with its own a and b on each side</span></p><h2>Designs that assume it</h2><details open><summary>Fuzzy regression discontinuity (2)</summary><ul><li><a href="../designs/d-4a1519.html">Fuzzy RDD, Wald ratio of jumps</a></li><li><a href="../designs/d-62babf.html">Fuzzy RDD reduced form, polynomial regression</a></li></ul></details><h2>Worlds in which it alone is violated</h2><p class="sub">None: no world has a mechanism that violates it alone.</p><h2>Worlds that led to it</h2><p class="sub">A design failed in these worlds while its assumptions held, and took this assumption afterwards.</p><ul><li><a href="../worlds/D_R_U_Y_Z_c/added-0bc93e.html">World 170: a mechanism added by the adversary</a></li><li><a href="../worlds/D_R_U_Y_Z_c/added-85811b.html">World 175: a mechanism added by the adversary</a></li></ul><h2>The test</h2><p class="sub">A function that says whether the assumption holds in a world, written by a model from the assumption alone. The window is |R − c| ≤ 0.5·sd(R). On each side, a straight line of Y on R is fitted inside the window, and the units are split into 5 bins of equal size by R. A bin&#x27;s mean residual from the line may differ from 0 by up to 3.5 times its standard error, which shrinks like 1/√(units in the bin), plus a fixed allowance of 0.05·sd(Y in the window). The allowance stands for &#x27;close to&#x27;. The width 0.5·sd(R) and the 0.05 allowance are my own choices.</p><pre>def holds(w):
+    R = np.asarray(w.obs(&quot;R&quot;), dtype=float)
+    Y = np.asarray(w.obs(&quot;Y&quot;), dtype=float)
+    c = float(w.c)
+    h = 0.5 * np.std(R)              # window around the cutoff
+    n_bins = 5
+    for side in (R &lt; c, R &gt;= c):
+        m = side &amp; (np.abs(R - c) &lt;= h)
+        r, y = R[m], Y[m]
+        if r.size &lt; 20 * n_bins:
+            return False             # too few units near c to judge
+        X = np.column_stack([np.ones_like(r), r - c])
+        beta = np.linalg.lstsq(X, y, rcond=None)[0]
+        res = y - X @ beta
+        slack = 0.05 * np.std(y)     # what &quot;close to a straight line&quot; allows
+        edges = np.quantile(r, np.linspace(0, 1, n_bins + 1))
+        idx = np.clip(np.searchsorted(edges, r, side=&quot;right&quot;) - 1, 0, n_bins - 1)
+        for b in range(n_bins):
+            e = res[idx == b]
+            if e.size &lt; 2:
+                return False
+            se = np.std(e, ddof=1) / np.sqrt(e.size)
+            if abs(e.mean()) &gt; 3.5 * se + slack:
+                return False
+    return True
+</pre>
+</main>
+<script src="../site.js"></script>
+</body></html>

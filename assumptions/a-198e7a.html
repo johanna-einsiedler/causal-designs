@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The average of the instrument given the covariates is a linear function of the covariates, as they enter the regressions. · Causal Designs</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav><span class="brand"><a href="../index.html">Causal Designs</a></span><span class="links"><a href="../index.html">Home</a><a href="../designs/index.html">Designs</a><a href="../targets/index.html">Targets</a><a href="../assumptions/index.html" class="on">Assumptions</a><a href="../worlds/index.html">Worlds</a><a href="../about.html">About</a></span></nav>
+<main class="wrap">
+<h1>The average of the instrument given the covariates is a linear function of the covariates, as they enter the regressions.</h1><p><code>linear(Z, X)</code></p><p class="sub">How to read the record: linear(V, R) the average of V given R is a straight line</p><h2>Formula</h2><p><span class="fm">E[Z | X = x] = a + b·x</span></p><h2>Designs that assume it</h2><p class="sub">None yet. It was proposed after a design failed in a world built by the adversary, and is not part of that design.</p><h2>Worlds in which it alone is violated</h2><p class="sub">None: no world has a mechanism that violates it alone.</p><h2>The test</h2><p class="sub">A function that says whether the assumption holds in a world, written by a model from the assumption alone. The test fits a straight line of Z on X and computes the leftover (residual) for each unit. It then splits X into bins: one bin per value if X has 20 or fewer values, otherwise 20 equal-count bins. When X has several columns, the fitted values are binned as well. In each bin the average residual is divided by its standard error, which comes from the bin&#x27;s own spread and size, and these ratios are squared and summed. The test fails if that sum is above df + 6·sqrt(2·df), where df is the number of bins. Because each bin&#x27;s standard error shrinks like 1/sqrt(units in the bin), the tolerance gets tighter as the number of units grows. Bins with fewer than 30 units are skipped.</p><pre>def holds(w):
+    Z = np.asarray(w.obs(&quot;Z&quot;), dtype=float)
+    X = np.asarray(w.obs(&quot;X&quot;), dtype=float)
+    if X.ndim == 1:
+        X = X[:, None]
+    n = len(Z)
+    sz = Z.std()
+    if sz == 0:
+        return True
+    A = np.column_stack([np.ones(n), X])
+    b, *_ = np.linalg.lstsq(A, Z, rcond=None)
+    fit = A @ b
+    e = Z - fit
+    cols = [X[:, j] for j in range(X.shape[1])]
+    if X.shape[1] &gt; 1:
+        cols.append(fit)
+    for col in cols:
+        vals = np.unique(col)
+        if len(vals) &lt;= 20:
+            labels = np.searchsorted(vals, col)
+        else:
+            edges = np.quantile(col, np.linspace(0, 1, 21))
+            labels = np.searchsorted(edges[1:-1], col, side=&quot;right&quot;)
+        stat = 0.0
+        df = 0
+        for g in np.unique(labels):
+            r = e[labels == g]
+            if len(r) &lt; 30:
+                continue
+            m = r.mean()
+            se = r.std(ddof=1) / np.sqrt(len(r))
+            if se &lt;= 1e-12 * sz:
+                if abs(m) &gt; 1e-9 * sz:
+                    return False
+                continue
+            stat += (m / se) ** 2
+            df += 1
+        if df &gt; 0 and stat &gt; df + 6 * np.sqrt(2 * df):
+            return False
+    return True
+</pre>
+</main>
+<script src="../site.js"></script>
+</body></html>
